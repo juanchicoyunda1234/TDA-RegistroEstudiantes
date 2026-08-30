@@ -52,15 +52,8 @@ classDiagram
         -existeId(id) boolean
     }
 
-    class Main {
-        +main(String[]) void
-    }
-
     RegistroTDA <|.. RegistroEstudiantes : implementa
     RegistroEstudiantes "1" o-- "0..capacidad" Estudiante : arreglo estatico
-    Main ..> RegistroTDA : usa
-    Main ..> RegistroEstudiantes : instancia
-    Main ..> Estudiante : instancia
 ```
 
 ## Lectura del diagrama
@@ -69,8 +62,6 @@ classDiagram
 |---|---|
 | `RegistroTDA <|.. RegistroEstudiantes` | **Contrato del TDA.** Java: interfaz. C++: clase abstracta con metodos virtuales puros. |
 | `RegistroEstudiantes o-- Estudiante` | **Agregacion.** Java: `Estudiante[]`. C++: `Estudiante**` (arreglo de punteros), porque `id` es `const` y no hay constructor por defecto. |
-| `Main ..> RegistroEstudiantes` y `Main ..> Estudiante` | **Instanciacion.** Java: `new`. C++: el TDA se crea en la pila; cada `Estudiante` se copia al arreglo con `new`. |
-| `Main ..> RegistroTDA` | El menu trabaja contra el contrato, no contra detalles del arreglo. |
 | Atributos `-` | **Encapsulamiento.** Todos los campos son `private`. `id` no se modifica despues de crear el objeto. |
 
 ## TDA estatico con CRUD
@@ -96,11 +87,10 @@ no se recorre completo y, tras un borrado, no quedan huecos intermedios.
 | Validacion | `IllegalArgumentException` | `std::invalid_argument` |
 | Archivos | un `.java` por clase | un `.cpp` por clase, sin `.h`, con `#ifndef` |
 
-## Responsabilidades
+## Responsabilidades del TDA
 
 | Clase | Paquete / carpeta | Responsabilidad |
 |---|---|---|
 | `Estudiante` | `modelo` | Datos del estudiante y validacion de id, nombre, edad y promedio. |
 | `RegistroTDA` | `negocio` | Contrato CRUD del TDA. |
 | `RegistroEstudiantes` | `negocio` | TDA: arreglo estatico, `cantidad`, `capacidad` e invariantes (id unico, sin huecos). |
-| `Main` | `app` | Menu de consola e instanciacion de objetos. |
