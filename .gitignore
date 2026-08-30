@@ -1,0 +1,15 @@
+﻿# Binarios compilados y artefactos
+*.class
+*.exe
+*.o
+*.obj
+Java/bin/
+CPP/programa.exe
+CPP/programa
+
+# Archivos de entorno y editores
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
